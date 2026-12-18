@@ -34,7 +34,7 @@ int start(Game *g, unsigned level) {
 int step(Machine *m, unsigned action) {
     if (action < UP || action > WAIT || m->r[WON]) return WATER;
     Machine copy = *m;
-    copy.r[INPUT] = (uint16_t)action;
+    copy.r[PORT_INPUT] = (uint16_t)action;
     if (!run(&copy)) return FAULT;
     if (copy.r[REPORT] == MOVED) *m = copy;
     return copy.r[REPORT];

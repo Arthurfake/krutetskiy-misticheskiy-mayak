@@ -4,7 +4,7 @@
 
 enum { COLS = 11, ROWS = 7, CELLS = COLS * ROWS, HISTORY = 256 };
 enum Action { UP = 1, RIGHT, DOWN, LEFT, WAIT };
-enum Port { INPUT, POS, TIDE, LEFT_GEMS, TURNS, WON, REPORT, TOTAL };
+enum Port { PORT_INPUT, POS, TIDE, LEFT_GEMS, TURNS, WON, REPORT, TOTAL };
 enum Report { MOVED, WATER, GATE, LOCKED, UNSAFE, FAULT };
 typedef struct {
     Machine now, undo[HISTORY];
