@@ -1,0 +1,33 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native build, VM and model tests
+        run: make all test check
+      - name: Complete island one using terminal input
+        run: |
+          printf 'dddssddddwwwwaaddssdq' | ./build/phase-beacon > build/run.txt
+          grep -q 'Beacon lit!' build/run.txt
+  ports:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify the pinned C compiler
+        run: |
+          curl -fsSL --retry 3 https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz -o "$RUNNER_TEMP/zig.tar.xz"
+          echo "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c  $RUNNER_TEMP/zig.tar.xz" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+      - name: Cross-build Windows, Linux, WebAssembly and replay the WASM cartridge
+        run: make release
+      - name: Run the 32-bit ARM build in user-mode QEMU
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y qemu-user
+          printf 'dddssddddwwwwaaddssdq' | qemu-arm ./build/phase-arm-linux-musleabihf > build/arm.txt
+          grep -q 'Beacon lit!' build/arm.txt
