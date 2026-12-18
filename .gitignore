@@ -1,0 +1,9 @@
+/build/
+/.cache/
+/.zig-cache/
+*.obj
+*.o
+*.exe
+*.wasm
+*.pdb
+.DS_Store
