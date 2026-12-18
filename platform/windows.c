@@ -26,7 +26,7 @@ static void label(HDC dc,int x,int y,HFONT font,COLORREF color,const wchar_t *s)
 
 static void draw(HDC dc) {
     static const wchar_t *const hints[]={
-        L"Соберите кристаллы и войдите в маяк. Оранжевые плиты рушатся после ухода.",
+        L"Соберите кристаллы и войдите в маяк. Оранжевые плиты одноразовые.",
         L"Здесь вода. Выберите соседнюю площадку.",
         L"Мост закрыт. Дождитесь смены фазы на прочной площадке.",
         L"Сначала соберите все кристаллы.",
@@ -43,8 +43,8 @@ static void draw(HDC dc) {
     swprintf(text,150,L"%02u / %02u",game.level+1,level_count);
     label(dc,246,18,normal,gold,text);
     label(dc,341,18,normal,phase,m->r[TIDE]?L"= Розовые":L"− Бирюзовые");
-    swprintf(text,150,L"Кристаллы %u/%u     Ходы %u",m->r[TOTAL]-m->r[LEFT_GEMS],m->r[TOTAL],m->r[TURNS]);
-    label(dc,506,18,normal,white,text);
+    swprintf(text,150,L"Кристаллы %u/%u   Ходы %u",m->r[TOTAL]-m->r[LEFT_GEMS],m->r[TOTAL],m->r[TURNS]);
+    label(dc,484,18,normal,white,text);
 
     BITMAPINFO info={0};
     info.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);
@@ -60,7 +60,7 @@ static void draw(HDC dc) {
         L"Последний маяк зажжён! Enter — вернуться к первому острову.":
         L"Маяк зажжён! Нажмите Enter или щёлкните по полю для продолжения.";
     label(dc,17,BOTTOM+10,normal,m->r[WON]?gold:white,message);
-    label(dc,17,BOTTOM+43,normal,RGB(177,198,226),L"Стрелки / WASD — ход     1–9, 0 — остров");
+    label(dc,17,BOTTOM+43,normal,RGB(177,198,226),L"Ход — WASD или стрелки    1–0 — карта");
     label(dc,17,BOTTOM+69,normal,RGB(177,198,226),L"Щелчок по соседней клетке — шаг");
     const wchar_t *buttons[]={L"Ждать",L"Z  Назад",L"R  Заново"};
     for (int i=0;i<3;i++) {
