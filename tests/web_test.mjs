@@ -1,10 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { Script } from 'node:vm';
-const html=readFileSync('build/phase-beacon.html','utf8');
+const pages=process.argv.includes('--pages');
+const html=readFileSync(pages?'docs/index.html':'build/phase-beacon.html','utf8');
+if (pages) {
+  // Check the actual GitHub Pages entry point, even when no Zig toolchain is installed.
+  const readme=readFileSync('README.md','utf8');
+  const [owner,repo]=(process.env.GITHUB_REPOSITORY||'Arthurfake/krutetskiy-misticheskiy-mayak').split('/');
+  const url='https://'+owner.toLowerCase()+'.github.io/'+repo+'/';
+  const links=[...readme.matchAll(/\]\((https:\/\/[^/]+\.github\.io\/[^)]*)\)/g)].map(m=>m[1]);
+  assert.ok(links.length>0 && links.every(link=>link===url),'README must link to '+url);
+  assert.ok(readme.includes('[**Играть в браузере**]('+url+')'),'Missing play button');
+}
 new Script(html.match(/<script>([\s\S]+)<\/script>/)[1]);
 const blob=Buffer.from(html.match(/atob\('([A-Za-z0-9+/=]+)'\)/)[1],'base64');
-assert.deepEqual(blob,readFileSync('build/phase.wasm'));
+if (!pages) assert.deepEqual(blob,readFileSync('build/phase.wasm'));
 const {instance}=await WebAssembly.instantiate(blob);
 const game=instance.exports;
 const routes=[...readFileSync('tests/game_test.c','utf8').matchAll(/"([URDLW]{2,})",/g)].map(m=>m[1]);

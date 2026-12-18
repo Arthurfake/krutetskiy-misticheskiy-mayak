@@ -38,6 +38,7 @@ rom:
 check:
 	node tools/assemble.mjs --check
 	node tests/assembler_test.mjs
+	node tests/web_test.mjs --pages
 
 web:
 	node tools/web.mjs
