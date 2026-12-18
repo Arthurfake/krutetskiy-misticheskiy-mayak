@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Фазовый маяк</title>
+<title>Крутецкий мистический маяк</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#ffefd2;--faint:#a5b7d4;--line:#354667;--panel:#17243f;--a:#60ebde;--b:#ff819c;--gold:#ffcb6c}
@@ -11,7 +11,7 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;background:radia
 main{width:min(1112px,96vw);padding:24px 12px}
 h1,h2,p{margin:0}header,.row,.toolbar,.foot,.stage,.stats,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{margin-bottom:20px}h1{font-size:clamp(20px,3vw,34px);line-height:1;letter-spacing:1px}
-#logo{display:block;width:min(43vw,406px);height:auto;image-rendering:pixelated}
+#logo{display:block;width:min(65vw,728px);height:auto;image-rendering:pixelated}
 button{color:inherit;cursor:pointer;background:#243656;border:1px solid #415474;border-radius:8px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px #0e162a;padding:10px 14px;touch-action:manipulation;user-select:none;transition:background .12s}
 button:hover{background:#324a71}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.42;cursor:default}
 button:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -58,6 +58,7 @@ dialog h2{margin-bottom:0}.levelgrid{display:grid;grid-template-columns:repeat(5
 main{max-width:790px}.layout{grid-template-columns:1fr;gap:12px}.panel{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:10px 20px;padding:15px 18px}
 .pad{grid-column:2;grid-row:1/4;justify-self:center}.stats{padding:8px 0}.digit{font-size:20px}.phase{font-size:16px;margin-top:5px}.keys{grid-column:3;grid-row:2/4}.row{grid-column:3;grid-row:1;flex-direction:column;gap:8px}.row button{width:100%}.record{font-size:12px}
 }
+@media(max-width:760px){#logo{width:min(49vw,320px)}h1{min-width:0}}
 @media(max-width:620px){
 main{padding:12px 0;width:96vw}header{margin:0 3px 13px}.toolbar{gap:6px}.toolbar button{font-size:12px;padding:8px}#sound,#help{width:32px;height:32px;font-size:16px}
 .stage,.foot{padding:10px 12px}.stage{gap:4px}.tag,.label{font-size:10px;letter-spacing:.6px}.tag{margin-right:4px}#title{font-size:14px}
@@ -69,7 +70,7 @@ main{padding:12px 0;width:96vw}header{margin:0 3px 13px}.toolbar{gap:6px}.toolba
 <body>
 <main>
 <header>
-<h1 aria-label="Фазовый маяк"><canvas id="logo" width="172" height="16" aria-hidden="true">ФАЗОВЫЙ МАЯК</canvas></h1>
+<h1 aria-label="Крутецкий мистический маяк"><canvas id="logo" width="151" height="9" aria-hidden="true">КРУТЕЦКИЙ МИСТИЧЕСКИЙ МАЯК</canvas></h1>
 <div class="toolbar">
 <button id="levels">Уровни</button>
 <button id="sound" aria-label="Звук" title="Звук" aria-pressed="true">♫</button>
@@ -110,16 +111,41 @@ main{padding:12px 0;width:96vw}header{margin:0 3px 13px}.toolbar{gap:6px}.toolba
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const alphabet={'Ф':[4,14,21,21,14,4,4],'А':[14,17,17,31,17,17,17],'З':[30,1,1,14,1,1,30],'О':[14,17,17,17,17,17,14],'В':[30,17,17,30,17,17,30],'Ы':[17,17,17,29,21,21,29],'Й':[10,4,17,19,21,25,17],'М':[17,27,21,21,17,17,17],'Я':[15,17,17,15,5,9,17],'К':[17,18,20,24,20,18,17]};
-const logo=$('logo').getContext('2d');
-[...'ФАЗОВЫЙ МАЯК'].forEach((letter,i)=>{
-  (alphabet[letter]||[]).forEach((row,y)=>{
-    for(let x=0;x<5;x++) if(row&(16>>x)){
-      logo.fillStyle=i<7?'#427491':'#ac5655';logo.fillRect(i*14+x*2,y*2+2,2,2);
-      logo.fillStyle=i<7?'#83f5eb':'#ffd584';logo.fillRect(i*14+x*2,y*2,2,2);
+const alphabet={
+  'К':[17,18,20,24,20,18,17], 'Р':[30,17,17,30,16,16,16],
+  'У':[17,17,17,15,1,1,14],   'Т':[31,4,4,4,4,4,4],
+  'Е':[31,16,16,30,16,16,31], 'Ц':[18,18,18,18,18,18,31,1],
+  'И':[17,17,19,21,25,17,17], 'Й':[10,4,17,19,21,25,17],
+  'М':[17,27,21,21,17,17,17], 'С':[15,16,16,16,16,16,15],
+  'Ч':[17,17,17,15,1,1,1],    'А':[14,17,17,31,17,17,17],
+  'Я':[15,17,17,15,5,9,17]
+};
+const compact=matchMedia('(max-width:760px)');
+function drawLogo(){
+  const canvas=$('logo'), logo=canvas.getContext('2d');
+  const words=canvas.textContent.trim().split(' ');
+  const lines=compact.matches?[words[0],words.slice(1).join(' ')]:[words.join(' ')];
+  const width=line=>[...line].reduce((w,ch)=>w+(ch===' '?4:6),-1);
+  canvas.width=Math.max(...lines.map(width));
+  canvas.height=lines.length*11-2;
+  lines.forEach((line,j)=>{
+    let x=0;
+    for(const [i,letter] of [...line].entries()){
+      if(letter===' '){x+=4;continue}
+      const gold=j===lines.length-1 && i>=line.lastIndexOf(' ')+1;
+      alphabet[letter].forEach((row,y)=>{
+        for(let k=0;k<5;k++) if(row&(16>>k)){
+          logo.fillStyle=gold?'#ac5655':'#427491';logo.fillRect(x+k,j*11+y+1,1,1);
+          logo.fillStyle=gold?'#ffd584':'#83f5eb';logo.fillRect(x+k,j*11+y,1,1);
+        }
+      });
+      x+=6;
     }
   });
-});
+}
+drawLogo();
+compact.addEventListener('change',drawLogo);
+
 const titles=['Тихая бухта','Два прилива','Узкий пролив','Ломкий лёд','Поворот ветра','Разлом','Северный риф','По тонкой кромке','Линия шторма','Последний сигнал'];
 const messages=['','Здесь вода. Попробуйте соседнюю площадку.','Мост закрыт. Смените фазу на прочной площадке.','Сначала соберите все кристаллы.','Ждать можно только на прочной площадке.','Ошибка исполнения. Перезапустите уровень.'];
 const canvas=$('board'), ctx=canvas.getContext('2d',{alpha:false}), img=ctx.createImageData(384,240);

@@ -11,7 +11,7 @@ jobs:
         run: make all test check
       - name: Complete island one using terminal input
         run: |
-          printf 'dddssddddwwwwaaddssdq' | ./build/phase-beacon > build/run.txt
+          printf 'dddssddddwwwwaaddssdq' | ./build/krutetskiy-misticheskiy-mayak > build/run.txt
           grep -q 'Beacon lit!' build/run.txt
   ports:
     runs-on: ubuntu-24.04
@@ -29,5 +29,5 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y qemu-user
-          printf 'dddssddddwwwwaaddssdq' | qemu-arm ./build/phase-arm-linux-musleabihf > build/arm.txt
+          printf 'dddssddddwwwwaaddssdq' | qemu-arm ./build/krutetskiy-misticheskiy-mayak-arm-linux-musleabihf > build/arm.txt
           grep -q 'Beacon lit!' build/arm.txt

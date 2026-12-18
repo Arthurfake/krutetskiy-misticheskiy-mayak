@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { Script } from 'node:vm';
-const html=readFileSync('build/phase-beacon.html','utf8');
+const html=readFileSync('build/krutetskiy-misticheskiy-mayak.html','utf8');
+assert.ok(html.includes('<title>Крутецкий мистический маяк</title>'));
+assert.ok(html.includes('>КРУТЕЦКИЙ МИСТИЧЕСКИЙ МАЯК</canvas>'));
 new Script(html.match(/<script>([\s\S]+)<\/script>/)[1]);
 const blob=Buffer.from(html.match(/atob\('([A-Za-z0-9+/=]+)'\)/)[1],'base64');
-assert.deepEqual(blob,readFileSync('build/phase.wasm'));
+assert.deepEqual(blob,readFileSync('build/krutetskiy-misticheskiy-mayak.wasm'));
 const {instance}=await WebAssembly.instantiate(blob);
 const game=instance.exports;
 const routes=[...readFileSync('tests/game_test.c','utf8').matchAll(/"([URDLW]{2,})",/g)].map(m=>m[1]);

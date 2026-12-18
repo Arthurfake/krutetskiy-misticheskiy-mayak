@@ -39,7 +39,8 @@ static void draw(HDC dc) {
     wchar_t text[150];
     rect(dc,0,0,W,H,RGB(20,32,57));
     SetBkMode(dc,TRANSPARENT);
-    label(dc,18,14,heading,white,L"ФАЗОВЫЙ МАЯК");
+    label(dc,18,3,heading,white,L"КРУТЕЦКИЙ");
+    label(dc,18,26,heading,white,L"МИСТИЧЕСКИЙ МАЯК");
     swprintf(text,150,L"%02u / %02u",game.level+1,level_count);
     label(dc,246,18,normal,gold,text);
     label(dc,341,18,normal,phase,m->r[TIDE]?L"= Розовые":L"− Бирюзовые");
@@ -98,7 +99,7 @@ static LRESULT CALLBACK events(HWND window,UINT msg,WPARAM wp,LPARAM lp) {
         image=CreateCompatibleBitmap(screen,W,H);
         old_image=(HBITMAP)SelectObject(back,image);
         ReleaseDC(window,screen);
-        heading=CreateFontW(-25,0,0,0,800,0,0,0,DEFAULT_CHARSET,0,0,0,0,L"Segoe UI");
+        heading=CreateFontW(-19,0,0,0,800,0,0,0,DEFAULT_CHARSET,0,0,0,0,L"Segoe UI");
         normal=CreateFontW(-17,0,0,0,600,0,0,0,DEFAULT_CHARSET,0,0,0,0,L"Segoe UI");
         SetTimer(window,1,85,NULL);
         return 0;
@@ -152,14 +153,14 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR args,int visible) {
     if (!start(&game,0)) return 1;
     WNDCLASSW cls={0};
     cls.hInstance=inst;
-    cls.lpszClassName=L"PhaseBeacon";
+    cls.lpszClassName=L"KrutetskiyMisticheskiyMayak";
     cls.lpfnWndProc=events;
     cls.hCursor=LoadCursorW(NULL,MAKEINTRESOURCEW(32512));
     if (!RegisterClassW(&cls)) return 1;
     RECT bounds={0,0,W,H};
     DWORD style=WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;
     AdjustWindowRect(&bounds,style,FALSE);
-    HWND window=CreateWindowW(cls.lpszClassName,L"Фазовый маяк",style,
+    HWND window=CreateWindowW(cls.lpszClassName,L"Крутецкий мистический маяк",style,
         CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,
         NULL,NULL,inst,NULL);
     if (!window) return 1;

@@ -14,12 +14,12 @@ else
 endif
 
 .PHONY: all test check rom web web-test release
-all: $(OUT)/phase-beacon$(EXE)
+all: $(OUT)/krutetskiy-misticheskiy-mayak$(EXE)
 
 $(OUT):
 	mkdir $(OUT)
 
-$(OUT)/phase-beacon$(EXE): $(CORE) $(HEADERS) $(FRONT) src/draw.h | $(OUT)
+$(OUT)/krutetskiy-misticheskiy-mayak$(EXE): $(CORE) $(HEADERS) $(FRONT) src/draw.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(FRONT) $(CORE) -o $@ $(LDFLAGS) $(GUI_LIBS)
 
 $(OUT)/test-vm$(EXE): tests/vm_test.c src/vm.c src/vm.h | $(OUT)

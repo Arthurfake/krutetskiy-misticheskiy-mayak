@@ -1,6 +1,6 @@
-# Фазовый маяк
+# Крутецкий мистический маяк
 
-[**Играть в браузере**](https://arthurfake.github.io/phase-beacon/) · [Скачать игру для Windows и Linux](https://github.com/Arthurfake/phase-beacon/releases/latest) · [Результаты тестов](https://github.com/Arthurfake/phase-beacon/actions/workflows/test.yml)
+[**Играть в браузере**](https://arthurfake.github.io/krutetskiy-misticheskiy-mayak/) · [Скачать игру для Windows и Linux](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest) · [Результаты тестов](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/actions/workflows/test.yml)
 
 Пошаговая ретро-головоломка на десяти островах. Маленький дрон восстанавливает навигационные огни после шторма. За один ход он может шагнуть на соседнюю плиту или переждать смену фазы. Задача на каждом острове — собрать все кристаллы и добраться до маяка за минимальное число ходов.
 
@@ -8,11 +8,11 @@
 
 ## Первый запуск
 
-- **Браузер.** Откройте [игру](https://arthurfake.github.io/phase-beacon/) или скачайте [автономный HTML](https://github.com/Arthurfake/phase-beacon/releases/latest/download/phase-beacon.html) и откройте его двойным щелчком. Файл содержит WebAssembly, графику и звуки. Локальный сервер и доступ к сети не требуются.
-- **Windows.** Скачайте [x64](https://github.com/Arthurfake/phase-beacon/releases/latest/download/phase-x86_64.exe) или [x86](https://github.com/Arthurfake/phase-beacon/releases/latest/download/phase-x86.exe) и запустите EXE. Это самостоятельная сборка без установщика и цифровой подписи.
-- **Linux.** Выберите статический исполняемый файл [x86-64](https://github.com/Arthurfake/phase-beacon/releases/latest/download/phase-x86_64-linux-musl) или [ARM 32-bit hard-float](https://github.com/Arthurfake/phase-beacon/releases/latest/download/phase-arm-linux-musleabihf). В каталоге загрузки выполните `chmod +x phase-x86_64-linux-musl` и `./phase-x86_64-linux-musl`. Для ARM подставьте имя второго файла. Рекомендуется терминал от 56 × 18 символов.
+- **Браузер.** Откройте [игру](https://arthurfake.github.io/krutetskiy-misticheskiy-mayak/) или скачайте [автономный HTML](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest/download/krutetskiy-misticheskiy-mayak.html) и откройте его двойным щелчком. Файл содержит WebAssembly, графику и звуки. Локальный сервер и доступ к сети не требуются.
+- **Windows.** Скачайте [x64](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest/download/krutetskiy-misticheskiy-mayak-x86_64.exe) или [x86](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest/download/krutetskiy-misticheskiy-mayak-x86.exe) и запустите EXE. Это самостоятельная сборка без установщика и цифровой подписи.
+- **Linux.** Выберите статический исполняемый файл [x86-64](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest/download/krutetskiy-misticheskiy-mayak-x86_64-linux-musl) или [ARM 32-bit hard-float](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest/download/krutetskiy-misticheskiy-mayak-arm-linux-musleabihf). В каталоге загрузки выполните `chmod +x krutetskiy-misticheskiy-mayak-x86_64-linux-musl` и `./krutetskiy-misticheskiy-mayak-x86_64-linux-musl`. Для ARM подставьте имя второго файла. Рекомендуется терминал от 56 × 18 символов.
 
-В [релизе](https://github.com/Arthurfake/phase-beacon/releases/latest) опубликованы контрольные суммы SHA-256.
+В [релизе](https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak/releases/latest) опубликованы контрольные суммы SHA-256.
 
 ## Правила
 
@@ -84,14 +84,14 @@ game/rules.asm ──→ tools/assemble.mjs ──→ src/rom.h
 Для обычной сборки Linux достаточно GNU Make и компилятора C99. Байт-код уже включён в репозиторий.
 
 ```sh
-git clone https://github.com/Arthurfake/phase-beacon.git
-cd phase-beacon
+git clone https://github.com/Arthurfake/krutetskiy-misticheskiy-mayak.git
+cd krutetskiy-misticheskiy-mayak
 make
 make test
-./build/phase-beacon
+./build/krutetskiy-misticheskiy-mayak
 ```
 
-В Windows можно использовать MSYS2 с MinGW-w64 и GNU Make. В оболочке MinGW выполните `make CC=gcc OS=Windows_NT` и `make test CC=gcc OS=Windows_NT`. Получится `build/phase-beacon.exe`.
+В Windows можно использовать MSYS2 с MinGW-w64 и GNU Make. В оболочке MinGW выполните `make CC=gcc OS=Windows_NT` и `make test CC=gcc OS=Windows_NT`. Получится `build/krutetskiy-misticheskiy-mayak.exe`.
 
 Для полной сборки всех портов из PowerShell или Linux понадобятся [Zig 0.14.1](https://ziglang.org/download/) как кросс-компилятор C и Node.js 20 или новее в PATH. Пакеты npm не требуются.
 
@@ -109,7 +109,7 @@ node tools/release.mjs
 | Собрать и проверить Web | `make web-test` |
 | Получить кадр последней карты из WASM после сборки | `node tools/preview.mjs 9 docs/board.png` |
 
-GitHub Pages публикует папку `docs/` ветки `main`. После изменения веб-версии скопируйте собранный `build/phase-beacon.html` в `docs/index.html` вместе с обновлением исходников. Шаблон `web/index.html` до сборки не содержит исполняемого модуля.
+GitHub Pages публикует папку `docs/` ветки `main`. После изменения веб-версии скопируйте собранный `build/krutetskiy-misticheskiy-mayak.html` в `docs/index.html` вместе с обновлением исходников. Шаблон `web/index.html` до сборки не содержит исполняемого модуля.
 
 ## Проверки
 

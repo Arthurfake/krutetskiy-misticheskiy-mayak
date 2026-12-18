@@ -52,7 +52,7 @@ static void show(const Game *g,int status) {
     };
     const Machine *m=&g->now;
     if (interactive) fputs("\033[H",stdout);
-    printf(" PHASE BEACON   %02u/%02u   %c   %u/%u gems   %5u turns\n\n",
+    printf(" КРУТЕЦКИЙ МИСТИЧЕСКИЙ МАЯК\n Island %02u/%02u   %c   %u/%u gems   %5u turns\n",
            g->level+1,level_count,m->r[TIDE]?'B':'A',
            m->r[TOTAL]-m->r[LEFT_GEMS],m->r[TOTAL],m->r[TURNS]);
     for (int i=0;i<CELLS;++i) {

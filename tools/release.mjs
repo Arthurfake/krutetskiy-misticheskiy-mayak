@@ -11,7 +11,7 @@ run(process.execPath,['tests/assembler_test.mjs']);
 for (const arch of ['x86_64','x86']) {
   const target=arch+'-windows-gnu';
   run(zig,['cc','-target',target,...flags,'platform/windows.c',...core,'src/draw.c',
-    '-Wl,--subsystem,windows','-lgdi32','-luser32','-o','build/phase-'+arch+'.exe']);
+    '-Wl,--subsystem,windows','-lgdi32','-luser32','-o','build/krutetskiy-misticheskiy-mayak-'+arch+'.exe']);
   if (process.platform==='win32' && (process.arch==='x64' || arch==='x86')) {
     for (const test of ['vm','game']) {
       const out='build/'+test+'-'+arch+'.exe';
@@ -23,7 +23,7 @@ for (const arch of ['x86_64','x86']) {
 }
 for (const target of ['x86_64-linux-musl','arm-linux-musleabihf']) {
   run(zig,['cc','-target',target,'-static',...flags,'platform/terminal.c',...core,
-    '-o','build/phase-'+target]);
+    '-o','build/krutetskiy-misticheskiy-mayak-'+target]);
 }
 run(process.execPath,['tools/web.mjs']);
 run(process.execPath,['tests/web_test.mjs']);

@@ -1,7 +1,7 @@
 // Save the actual framebuffer produced by the compiled WASM core.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
-const {instance} = await WebAssembly.instantiate(readFileSync('build/phase.wasm'));
+const {instance} = await WebAssembly.instantiate(readFileSync('build/krutetskiy-misticheskiy-mayak.wasm'));
 const api = instance.exports;
 const level = Number(process.argv[2] ?? 0);
 if (!api.begin(level)) throw Error('Invalid level');
